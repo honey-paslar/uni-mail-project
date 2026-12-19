@@ -1,0 +1,229 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: linear-gradient(135deg, #0f294a 0%, #1e40af 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    background: #ffffff;
+    width: 420px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    border-top: 5px solid #d97706; /* نوار طلایی دانشگاهی */
+}
+
+.uni-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.uni-emblem {
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.uni-header h1 {
+    font-size: 18px;
+    color: #0f294a;
+    margin-bottom: 6px;
+}
+
+.domain-badge {
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-family: monospace;
+    font-weight: bold;
+}
+
+/* تب‌های دانشجو و استاد */
+.role-tabs {
+    display: flex;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    color: #475569;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.tab-btn.active {
+    background: #ffffff;
+    color: #0f294a;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.input-group {
+    margin-bottom: 16px;
+    text-align: right;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    color: #334155;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.email-input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    overflow: hidden;
+    direction: ltr; /* برای نمایش درست پسوند ایمیل */
+}
+
+.email-input-wrapper input {
+    border: none !important;
+    flex: 1;
+    text-align: left;
+}
+
+.domain-suffix {
+    background: #f8fafc;
+    color: #64748b;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-family: monospace;
+    border-left: 1px solid #cbd5e1;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #2563eb;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 12px;
+    background: #0f294a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s;
+}
+
+.primary-btn:hover {
+    background: #1e40af;
+}
+
+.secondary-btn {
+    width: 100%;
+    padding: 10px;
+    background: #f8fafc;
+    color: #0f294a;
+    border: 1px dashed #94a3b8;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.secondary-btn:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+}
+
+.divider {
+    text-align: center;
+    margin: 15px 0;
+    position: relative;
+}
+
+.divider span {
+    background: white;
+    padding: 0 10px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.error-text {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.demo-hint {
+    margin-top: 18px;
+    background: #fefce8;
+    border: 1px solid #fef08a;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #854d0e;
+    line-height: 1.7;
+}
+
+/* پنجره ثبت‌نام */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    width: 400px;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+.close-btn {
+    cursor: pointer;
+    color: #64748b;
+}

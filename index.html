@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>سرویس رایانامه دانشگاه آزاد اسلامی - mail.iau.ir</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+            background: #eef2f6;
+            color: #334155;
+            min-height: 100vh;
+        }
+
+        /* ================= ۱. صفحه ورود ================= */
+        #login-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef2f7 0%, #dbeafe 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 75px 20px 30px;
+        }
+        .login-container {
+            position: relative;
+            width: 420px;
+            max-width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 74px 36px 34px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.09);
+            text-align: center;
+        }
+        .logo-badge-top {
+            position: absolute;
+            top: -54px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 108px;
+            height: 108px;
+            background: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(35, 49, 107, 0.16);
+            border: 4px solid #e8f0fe;
+            overflow: hidden;
+        }
+        .logo-badge-top img {
+            width: 66px;
+            height: auto;
+            object-fit: contain;
+        }
+        .login-title {
+            color: #1e293b;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .login-subtitle {
+            color: #64748b;
+            font-size: 12px;
+            font-family: monospace;
+            margin-bottom: 18px;
+        }
+        .role-switch-bar {
+            display: inline-flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            gap: 2px;
+        }
+        .role-chip {
+            padding: 5px 14px;
+            border-radius: 16px;
+            font-size: 12px;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .role-chip.active {
+            background: #ffffff;
+            color: #1976d2;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .material-field {
+            position: relative;
+            margin-bottom: 22px;
+            text-align: right;
+        }
+        .material-field label {
+            display: block;
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+        .material-field input {
+            width: 100%;
+            border: none;
+            border-bottom: 1.5px solid #cbd5e1;
+            padding: 8px 4px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            background: transparent;
+            color: #0f172a;
+            transition: border-color 0.2s;
+        }
+        .material-field input:focus {
+            border-bottom-color: #1a73e8;
+        }
+        .remember-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            font-size: 12px;
+            color: #475569;
+            margin-bottom: 22px;
+        }
+        .remember-row input {
+            width: 15px;
+            height: 15px;
+            accent-color: #1a73e8;
+            cursor: pointer;
+        }
+        .pill-login-btn {
+            width: 100%;
+            padding: 11px;
+            background: #1a73e8;
+            color: #ffffff;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.28);
+            transition: background 0.2s;
+        }
+        .pill-login-btn:hover {
+            background: #1557b0;
+        }
+        .login-links {
+            margin-top: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .login-links a {
+            color: #1a73e8;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .login-links a:hover {
+            text-decoration: underline;
+        }
+        .error-msg {
+            color: #dc2626;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        /* ================= ۲. محیط کاربری اصلی سامانه ================= */
+        #app-page {
+            display: none;
+            height: 100vh;
+            flex-direction: column;
+            background: #3b5998;
+        }
+        .portal-topbar {
+            height: 68px;
+            background: #3b5998;
+            display: flex;
+            align-items: center;
+        }
+        .sidebar-profile {
+            width: 250px;
+            height: 100%;
+            padding: 0 18px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            color: #ffffff;
+        }
+        .profile-text { text-align: left; direction: ltr; }
+        .profile-name { font-size: 13px; font-weight: 600; }
+        .profile-email { font-size: 11px; opacity: 0.85; }
+        .role-tag-top {
+            font-size: 10px;
+            background: rgba(255,255,255,0.2);
+            padding: 1px 6px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 2px;
+        }
+        .avatar-circle {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: #cbd5e1; color: #334155;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 16px; flex-shrink: 0;
+        }
+
+        .main-top-card {
+            flex: 1; height: 58px; margin-left: 14px; margin-top: 10px;
+            background: #ffffff; border-top-left-radius: 10px; border-top-right-radius: 10px;
+            padding: 0 22px; display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .search-pill {
+            background: #f1f5f9; border-radius: 24px; padding: 6px 14px;
+            display: flex; align-items: center; gap: 10px; width: 420px; max-width: 50%;
+        }
+        .search-pill input {
+            border: none; background: transparent; outline: none; flex: 1;
+            font-family: inherit; font-size: 13px; color: #334155;
+        }
+        .filter-circle {
+            width: 28px; height: 28px; border-radius: 50%; background: #e2e8f0;
+            display: flex; align-items: center; justify-content: center; font-size: 12px; color: #475569;
+        }
+        .top-widgets { display: flex; align-items: center; gap: 10px; }
+        .widget-icon {
+            width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #cbd5e1;
+            display: flex; align-items: center; justify-content: center; font-size: 12px;
+            color: #1976d2; cursor: pointer; background: #fff; font-weight: bold;
+        }
+        .widget-icon:hover { background: #eff6ff; }
+
+        .portal-body { flex: 1; display: flex; overflow: hidden; }
+        .right-sidebar {
+            width: 250px; background: #ffffff; display: flex; flex-direction: column;
+            justify-content: space-between; padding: 14px 12px; border-left: 1px solid #e2e8f0; overflow-y: auto;
+        }
+        .compose-split-btn {
+            display: flex; background: #3b5998; color: #ffffff; border-radius: 6px;
+            overflow: hidden; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(59, 89, 152, 0.3);
+        }
+        .compose-main-part {
+            flex: 1; padding: 10px 14px; border: none; background: transparent; color: #fff;
+            font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .compose-arrow-part {
+            width: 34px; border: none; border-right: 1px solid rgba(255,255,255,0.25);
+            background: transparent; color: #fff; cursor: pointer; font-size: 11px;
+        }
+        .compose-main-part:hover, .compose-arrow-part:hover { background: #2d4373; }
+
+        .nav-menu { list-style: none; }
+        .nav-item {
+            position: relative; padding: 9px 12px; border-radius: 6px; cursor: pointer;
+            font-size: 13px; color: #475569; display: flex; align-items: center;
+            justify-content: space-between; margin-bottom: 2px;
+        }
+        .nav-item:hover { background: #f1f5f9; }
+        .nav-item.active { background: #eef2f6; color: #0f172a; font-weight: 700; }
+        .nav-item-right { display: flex; align-items: center; gap: 10px; }
+        .nav-icon { width: 18px; text-align: center; font-size: 13px; color: #64748b; }
+        .count-circle {
+            border: 1px solid #cbd5e1; background: #fff; color: #475569;
+            font-size: 11px; padding: 1px 7px; border-radius: 12px;
+        }
+        .folder-tooltip {
+            display: none; position: absolute; left: 10px; top: 34px;
+            background: #333333; color: #ffffff; font-size: 11px; padding: 6px 10px;
+            border-radius: 4px; z-index: 20; white-space: nowrap; line-height: 1.6;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .nav-item:hover .folder-tooltip { display: block; }
+        .sidebar-bottom { border-top: 1px solid #e2e8f0; padding-top: 8px; }
+
+        .content-card {
+            flex: 1; margin-left: 14px; background: #ffffff;
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        .list-toolbar {
+            height: 46px; padding: 0 20px; border-bottom: 1px solid #e2e8f0;
+            display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #64748b;
+        }
+        .toolbar-actions { display: flex; align-items: center; gap: 8px; }
+        .icon-btn {
+            background: #f8fafc; border: 1px solid #e2e8f0; cursor: pointer; color: #334155;
+            font-size: 12px; padding: 5px 10px; border-radius: 5px; font-family: inherit;
+            transition: all 0.15s;
+        }
+        .icon-btn:hover { background: #e2e8f0; }
+        .btn-danger-soft {
+            background: #fef2f2; border-color: #fecaca; color: #dc2626; font-weight: 600;
+        }
+        .btn-danger-soft:hover { background: #fee2e2; }
+        .btn-success-soft {
+            background: #f0fdf4; border-color: #bbf7d0; color: #16a34a; font-weight: 600;
+        }
+        .btn-success-soft:hover { background: #dcfce7; }
+
+        .mail-table-header {
+            display: flex; align-items: center; padding: 10px 20px;
+            border-bottom: 1px solid #e2e8f0; font-size: 12px; font-weight: 700; color: #334155;
+        }
+        .mail-rows-container { flex: 1; overflow-y: auto; }
+        .mail-row {
+            display: flex; align-items: center; padding: 11px 20px;
+            border-bottom: 1px solid #f1f5f9; font-size: 13px; cursor: pointer;
+        }
+        .mail-row:hover { background: #f8fafc; }
+        .mail-row.unread { font-weight: 700; color: #0f172a; }
+        .unread-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: #1976d2; margin-left: 8px; display: inline-block;
+        }
+        .col-check { width: 34px; }
+        .col-sender { width: 210px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 12px; }
+        .col-subject { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 12px; }
+        .col-date { width: 95px; text-align: left; font-size: 11px; color: #64748b; }
+        .col-row-actions { width: 85px; display: flex; justify-content: flex-end; gap: 4px; }
+        .row-mini-btn {
+            border: none; background: transparent; cursor: pointer; padding: 4px 6px;
+            border-radius: 4px; font-size: 13px; color: #64748b;
+        }
+        .row-mini-btn:hover { background: #fee2e2; color: #dc2626; }
+        .row-mini-btn.restore:hover { background: #dcfce7; color: #16a34a; }
+
+        #single-mail-view { display: none; padding: 25px 30px; overflow-y: auto; flex: 1; }
+        .mail-detail-header {
+            border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 20px;
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+        }
+        .mail-detail-body { line-height: 1.9; font-size: 14px; white-space: pre-line; color: #1e293b; }
+
+        /* جدول درخواست‌های من و پنل مدیریت */
+        .sub-section { display: none; flex: 1; flex-direction: column; overflow: hidden; }
+        .req-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .req-table th {
+            padding: 12px 16px; text-align: right; border-bottom: 1px solid #e2e8f0;
+            color: #334155; font-weight: 700; background: #f8fafc;
+        }
+        .req-table td { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; color: #475569; }
+        .req-table tr:hover { background: #f8fafc; }
+        .status-rejected { color: #ef4444; font-weight: 600; }
+        .status-done { color: #22c55e; font-weight: 600; }
+        .status-pending { color: #f59e0b; font-weight: 600; }
+
+        .admin-btn-approve {
+            background: #16a34a; color: #fff; border: none; padding: 4px 10px;
+            border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 11px; margin-left: 4px;
+        }
+        .admin-btn-reject {
+            background: #dc2626; color: #fff; border: none; padding: 4px 10px;
+            border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 11px;
+        }
+        .admin-stats-bar {
+            display: flex; gap: 16px; padding: 16px 20px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+        }
+        .stat-box {
+            flex: 1; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px;
+        }
+        .stat-num { font-size: 20px; font-weight: 700; color: #1e3a8a; }
+        .stat-lbl { font-size: 11px; color: #64748b; margin-top: 2px; }
+
+        /* مودال‌ها */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.45); justify-content: center; align-items: center; z-index: 100;
+        }
+        .modal-box {
+            background: #ffffff; width: 480px; max-width: 94%; border-radius: 16px;
+            padding: 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .modal-head {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 16px;
+        }
+        .form-row { margin-bottom: 12px; }
+        .form-row label { display: block; font-size: 12px; margin-bottom: 4px; color: #475569; font-weight: 600; }
+        .form-row input, .form-row select, .form-row textarea {
+            width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1;
+            border-radius: 8px; font-family: inherit; font-size: 13px; outline: none;
+        }
+        .sms-toast {
+            display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            background: #0f172a; color: #ffffff; padding: 14px 20px; border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3); z-index: 999; width: 360px; max-width: 92%;
+            border-right: 5px solid #22c55e; font-size: 13px; line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sms-toast" class="sms-toast"></div>
+
+    <!-- ================= صفحه ورود ================= -->
+    <div id="login-page">
+        <div class="login-container">
+            <div class="logo-badge-top">
+                <img src="logo.png" alt="دانشگاه آزاد اسلامی">
+            </div>
+
+            <div class="login-title">سرویس رایانامه دانشگاه آزاد اسلامی</div>
+            <div class="login-subtitle">mail.iau.ir</div>
+
+            <div class="role-switch-bar">
+                <button type="button" class="role-chip active" id="chip-student" onclick="setLoginRole('student')">ورود دانشجو</button>
+                <button type="button" class="role-chip" id="chip-professor" onclick="setLoginRole('professor')">ورود استاد</button>
+                <button type="button" class="role-chip" id="chip-admin" onclick="setLoginRole('admin')">ورود مدیر</button>
+            </div>
+
+            <div class="material-field">
+                <label>آدرس ایمیل، کد ملی یا شماره موبایل</label>
+                <input type="text" id="login-id" value="403231986@iau.ir" dir="ltr" style="text-align:left;">
+            </div>
+
+            <div class="material-field">
+                <label>رمز عبور</label>
+                <input type="password" id="login-pass" value="1234" dir="ltr" style="text-align:left;">
+            </div>
+
+            <div class="remember-row">
+                <label for="remember-chk" style="cursor:pointer;">مرا در این رایانه به خاطر بسپار</label>
+                <input type="checkbox" id="remember-chk" checked>
+            </div>
+
+            <button type="button" class="pill-login-btn" onclick="doLogin()">ورود</button>
+            <p class="error-msg" id="login-err"></p>
+
+            <div class="login-links">
+                <a onclick="openModal('register-modal')">حساب کاربری جدید</a>
+                <a onclick="alert('ورود دومرحله‌ای برای این حساب غیرفعال شد.')">غیر فعال‌سازی ورود دومرحله‌ای</a>
+                <a onclick="openForgotModal()">فراموشی رمز عبور</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= محیط اصلی سامانه ================= -->
+    <div id="app-page">
+        <header class="portal-topbar">
+            <div class="sidebar-profile">
+                <div class="profile-text">
+                    <div class="profile-name" id="top-user-name">Aidin</div>
+                    <div class="profile-email" id="top-user-email">403231986@iau.ir</div>
+                    <span class="role-tag-top" id="top-role-label">دانشجو</span>
+                </div>
+                <div class="avatar-circle" id="top-avatar">A</div>
+            </div>
+
+            <div class="main-top-card">
+                <div class="search-pill">
+                    <span style="color:#64748b; font-size:14px;">🔍</span>
+                    <input type="text" id="search-box" placeholder="جستجو" oninput="renderMailTable()">
+                    <span class="filter-circle" title="فیلتر پیشرفته">☰</span>
+                </div>
+
+                <div class="top-widgets">
+                    <div class="widget-icon" title="صندوق پست الکترونیک" onclick="selectNav('inbox')">✉</div>
+                    <div class="widget-icon" title="تقویم آموزشی" onclick="alert('تقویم آموزشی نیمسال جاری فعال است.')">📅</div>
+                    <div class="widget-icon" title="درخواست‌های آموزشی" onclick="selectNav('requests')">📋</div>
+                    <div class="widget-icon" title="فضای ابری دانشگاه" onclick="alert('فضای مصرف‌شده: ۳.۵۳ مگابایت از ۱ گیگابایت')">☁</div>
+                    <span style="font-size:12px; font-weight:700; color:#1976d2; margin-right:6px;">دانشگاه آزاد اسلامی - واحد تهران مرکز</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="portal-body">
+            <aside class="right-sidebar">
+                <div>
+                    <div class="compose-split-btn">
+                        <button type="button" class="compose-main-part" onclick="openCompose('', '')">
+                            <span>+</span>
+                            <span>نامه جدید</span>
+                        </button>
+                        <button type="button" class="compose-arrow-part" title="ثبت درخواست آموزشی" onclick="openModal('new-req-modal')">▾</button>
+                    </div>
+
+                    <ul class="nav-menu">
+                        <!-- بخش‌های اختصاصی پنل مدیر دانشگاه -->
+                        <li class="nav-item admin-only" id="nav-admin-requests" onclick="selectNav('admin-requests')" style="display:none; background:#eff6ff; color:#1d4ed8;">
+                            <div class="nav-item-right"><span class="nav-icon">✅</span><span>بررسی درخواست‌ها (مدیر)</span></div>
+                        </li>
+                        <li class="nav-item admin-only" id="nav-admin-users" onclick="selectNav('admin-users')" style="display:none; background:#eff6ff; color:#1d4ed8;">
+                            <div class="nav-item-right"><span class="nav-icon">👥</span><span>مدیریت کاربران دانشگاه</span></div>
+                        </li>
+                        <li class="nav-item admin-only" onclick="openModal('broadcast-modal')" style="display:none; background:#eff6ff; color:#1d4ed8;">
+                            <div class="nav-item-right"><span class="nav-icon">📣</span><span>ارسال اطلاعیه همگانی</span></div>
+                        </li>
+
+                        <li class="nav-item" id="nav-announcements" onclick="selectNav('announcements')">
+                            <div class="nav-item-right"><span class="nav-icon" style="color:#ef4444;">📢</span><span>اعلانات</span></div>
+                        </li>
+                        <li class="nav-item" id="nav-requests" onclick="selectNav('requests')">
+                            <div class="nav-item-right"><span class="nav-icon" style="color:#0284c7;">💬</span><span>درخواست‌های من</span></div>
+                        </li>
+                        <li class="nav-item active" id="nav-inbox" onclick="selectNav('inbox')">
+                            <div class="nav-item-right"><span class="nav-icon">📥</span><span>صندوق دریافت</span></div>
+                            <span class="count-circle" id="inbox-badge">2</span>
+                            <div class="folder-tooltip" id="tip-inbox">صندوق دریافت<br>پیام‌ها: ۲ | اندازه: ۱.۲ مگابایت</div>
+                        </li>
+                        <li class="nav-item" id="nav-sent" onclick="selectNav('sent')">
+                            <div class="nav-item-right"><span class="nav-icon">➤</span><span>صندوق ارسال</span></div>
+                            <div class="folder-tooltip" id="tip-sent">صندوق ارسال<br>پیام‌ها: ۱ | اندازه: ۰.۵ مگابایت</div>
+                        </li>
+                        <li class="nav-item" id="nav-drafts" onclick="selectNav('drafts')">
+                            <div class="nav-item-right"><span class="nav-icon">✉</span><span>پیش‌نویس‌ها</span></div>
+                        </li>
+                        <li class="nav-item" id="nav-spam" onclick="selectNav('spam')">
+                            <div class="nav-item-right"><span class="nav-icon">!</span><span>هرزنامه</span></div>
+                        </li>
+                        <li class="nav-item" id="nav-trash" onclick="selectNav('trash')">
+                            <div class="nav-item-right"><span class="nav-icon">🗑</span><span>سطل زباله</span></div>
+                            <span class="count-circle" id="trash-badge" style="display:none;">0</span>
+                        </li>
+                        <li class="nav-item" onclick="selectNav('inbox')">
+                            <div class="nav-item-right"><span class="nav-icon">📁</span><span>پوشه‌ها</span></div>
+                        </li>
+                        <li class="nav-item" onclick="selectNav('inbox')">
+                            <div class="nav-item-right"><span class="nav-icon">🏷</span><span>برچسب‌ها</span></div>
+                        </li>
+                        <li class="nav-item" style="padding-right:28px;" onclick="selectNav('inbox')">
+                            <div class="nav-item-right"><span style="color:#ef4444;">🏷</span><span>آموزشی</span></div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-bottom">
+                    <div class="nav-item" onclick="openModal('settings-modal')">
+                        <div class="nav-item-right"><span class="nav-icon">⚙</span><span>تنظیمات</span></div>
+                    </div>
+                    <div class="nav-item" onclick="resetAllData()">
+                        <div class="nav-item-right"><span class="nav-icon">🔄</span><span>بازنشانی اطلاعات</span></div>
+                    </div>
+                    <div class="nav-item" onclick="doLogout()">
+                        <div class="nav-item-right"><span class="nav-icon">↪</span><span>خروج</span></div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="content-card">
+                <!-- بخش ۱: ایمیل‌ها -->
+                <div id="mail-section" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+                    <div class="list-toolbar">
+                        <div class="toolbar-actions" id="main-toolbar-btns">
+                            <input type="checkbox" id="chk-all" onclick="toggleAllRows(this.checked)">
+                            <button type="button" class="icon-btn" title="به‌روزرسانی" onclick="renderMailTable()">↻</button>
+                            <button type="button" class="icon-btn btn-danger-soft" id="btn-bulk-delete" onclick="deleteSelectedMails()">🗑 حذف انتخاب‌شده‌ها</button>
+                            <button type="button" class="icon-btn btn-success-soft" id="btn-bulk-restore" style="display:none;" onclick="restoreSelectedMails()">↩ بازگردانی انتخاب‌شده‌ها</button>
+                            <button type="button" class="icon-btn btn-danger-soft" id="btn-empty-trash" style="display:none;" onclick="emptyTrash()">خالی کردن سطل زباله</button>
+                        </div>
+                        <div id="pagination-info">۱ - ۴ از ۴</div>
+                    </div>
+
+                    <div id="table-wrapper" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+                        <div class="mail-table-header">
+                            <div class="col-check"></div>
+                            <div class="col-sender">فرستنده / گیرنده</div>
+                            <div class="col-subject">موضوع</div>
+                            <div class="col-date">تاریخ</div>
+                            <div class="col-row-actions">عملیات</div>
+                        </div>
+                        <div class="mail-rows-container" id="mail-rows"></div>
+                    </div>
+
+                    <div id="single-mail-view"></div>
+                </div>
+
+                <!-- بخش ۲: درخواست‌های من (دانشجو/استاد) -->
+                <div id="requests-view" class="sub-section">
+                    <div class="list-toolbar">
+                        <div class="toolbar-actions">
+                            <button type="button" class="icon-btn" style="background:#3b5998; color:#fff; padding:5px 12px;" onclick="openModal('new-req-modal')">+ ثبت درخواست جدید</button>
+                        </div>
+                        <div id="req-count-lbl">۱ - ۴ از ۴</div>
+                    </div>
+                    <div style="overflow-y:auto; flex:1;">
+                        <table class="req-table">
+                            <thead>
+                                <tr>
+                                    <th>رشته محل</th>
+                                    <th>موضوع</th>
+                                    <th>وضعیت درخواست</th>
+                                    <th>کد پیگیری</th>
+                                    <th>تاریخ</th>
+                                    <th>حذف</th>
+                                </tr>
+                            </thead>
+                            <tbody id="requests-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- بخش ۳: پنل مدیریت - بررسی درخواست‌های آموزشی دانشجویان -->
+                <div id="admin-requests-view" class="sub-section">
+                    <div class="admin-stats-bar">
+                        <div class="stat-box">
+                            <div class="stat-num" id="stat-total-users">3</div>
+                            <div class="stat-lbl">تعداد کل کاربران فعال</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num" id="stat-total-reqs">4</div>
+                            <div class="stat-lbl">کل درخواست‌های آموزشی</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num" id="stat-pending-reqs">1</div>
+                            <div class="stat-lbl">درخواست‌های در انتظار تایید مدیر</div>
+                        </div>
+                    </div>
+                    <div style="overflow-y:auto; flex:1;">
+                        <table class="req-table">
+                            <thead>
+                                <tr>
+                                    <th>متقاضی</th>
+                                    <th>رشته محل</th>
+                                    <th>موضوع درخواست</th>
+                                    <th>وضعیت فعلی</th>
+                                    <th>کد پیگیری</th>
+                                    <th>عملیات مدیر</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-requests-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- بخش ۴: پنل مدیریت - مدیریت کاربران -->
+                <div id="admin-users-view" class="sub-section">
+                    <div class="list-toolbar">
+                        <div class="toolbar-actions">
+                            <button type="button" class="icon-btn" style="background:#16a34a; color:#fff; padding:5px 12px;" onclick="openModal('register-modal')">+ افزودن کاربر جدید</button>
+                        </div>
+                        <div>لیست دانشجویان، اساتید و مدیران واحد تهران مرکز</div>
+                    </div>
+                    <div style="overflow-y:auto; flex:1;">
+                        <table class="req-table">
+                            <thead>
+                                <tr>
+                                    <th>نام کاربر</th>
+                                    <th>نقش</th>
+                                    <th>آدرس رایانامه</th>
+                                    <th>رشته / واحد دانشگاهی</th>
+                                    <th>حذف</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-users-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- مودال ارسال نامه جدید -->
+    <div class="modal" id="compose-modal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h4>ارسال نامه جدید</h4>
+                <span style="cursor:pointer;" onclick="closeModal('compose-modal')">✕</span>
+            </div>
+            <div class="form-row">
+                <label>گیرنده:</label>
+                <input type="text" id="comp-to" list="user-suggestions" placeholder="مثلاً: zeynab@prof.iau.ir" dir="ltr">
+                <datalist id="user-suggestions">
+                    <option value="zeynab@prof.iau.ir">استاد زینب</option>
+                    <option value="403231986@iau.ir">آیدین</option>
+                    <option value="admin@iau.ir">مدیریت دانشگاه</option>
+                </datalist>
+            </div>
+            <div class="form-row">
+                <label>موضوع:</label>
+                <input type="text" id="comp-sub" placeholder="موضوع نامه">
+            </div>
+            <div class="form-row">
+                <label>متن پیام:</label>
+                <textarea id="comp-body" rows="5" placeholder="متن خود را بنویسید..."></textarea>
+            </div>
+            <div class="form-row">
+                <label>پیوست فایل (عکس یا سند):</label>
+                <input type="file" id="comp-file">
+            </div>
+            <div style="display:flex; gap:8px; margin-top:14px;">
+                <button type="button" class="pill-login-btn" style="border-radius:8px; flex:2;" onclick="sendNewMail(false)">ارسال</button>
+                <button type="button" class="icon-btn" style="border:1px solid #cbd5e1; flex:1;" onclick="sendNewMail(true)">ذخیره پیش‌نویس</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال ارسال اطلاعیه همگانی (مخصوص مدیر) -->
+    <div class="modal" id="broadcast-modal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h4>ارسال اطلاعیه همگانی به کل کاربران دانشگاه</h4>
+                <span style="cursor:pointer;" onclick="closeModal('broadcast-modal')">✕</span>
+            </div>
+            <div class="form-row">
+                <label>عنوان اطلاعیه:</label>
+                <input type="text" id="broad-sub" placeholder="مثلاً: اطلاعیه مهم زمان‌بندی امتحانات پایان ترم">
+            </div>
+            <div class="form-row">
+                <label>متن اطلاعیه:</label>
+                <textarea id="broad-body" rows="5" placeholder="متن اطلاعیه برای تمام دانشجویان و اساتید ارسال می‌شود..."></textarea>
+            </div>
+            <button type="button" class="pill-login-btn" style="border-radius:8px;" onclick="sendBroadcast()">انتشار اطلاعیه همگانی</button>
+        </div>
+    </div>
+
+    <!-- مودال ثبت درخواست آموزشی جدید -->
+    <div class="modal" id="new-req-modal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h4>ثبت درخواست آموزشی جدید</h4>
+                <span style="cursor:pointer;" onclick="closeModal('new-req-modal')">✕</span>
+            </div>
+            <div class="form-row">
+                <label>موضوع درخواست:</label>
+                <select id="req-topic">
+                    <option value="درخواست گواهی اشتغال به تحصیل">درخواست گواهی اشتغال به تحصیل</option>
+                    <option value="درخواست اخذ بیش از ۲۰ واحد دانشجویان ترم آخر">درخواست اخذ بیش از ۲۰ واحد دانشجویان ترم آخر</option>
+                    <option value="درخواست معرفی به استاد">درخواست معرفی به استاد</option>
+                    <option value="درخواست مجوز بازگشت به تحصیل">درخواست مجوز بازگشت به تحصیل</option>
+                </select>
+            </div>
+            <button type="button" class="pill-login-btn" style="border-radius:8px;" onclick="submitNewRequest()">ثبت درخواست و دریافت کد پیگیری</button>
+        </div>
+    </div>
+
+    <!-- مودال ثبت حساب کاربری جدید -->
+    <div class="modal" id="register-modal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h4>ایجاد حساب کاربری جدید</h4>
+                <span style="cursor:pointer;" onclick="closeModal('register-modal')">✕</span>
+            </div>
+            <div class="form-row">
+                <label>نوع کاربری:</label>
+                <select id="reg-role">
+                    <option value="student">دانشجو (@iau.ir)</option>
+                    <option value="professor">استاد (@prof.iau.ir)</option>
+                    <option value="admin">مدیر دانشگاه (@iau.ir)</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <label>نام و نام خانوادگی:</label>
+                <input type="text" id="reg-name" placeholder="مثلاً: Asal">
+            </div>
+            <div class="form-row">
+                <label>شماره دانشجویی یا نام کاربری:</label>
+                <input type="text" id="reg-user" placeholder="مثلاً: 403413472" dir="ltr">
+            </div>
+            <div class="form-row">
+                <label>شماره موبایل (برای بازیابی رمز):</label>
+                <input type="text" id="reg-phone" placeholder="مثلاً: 09120000000" dir="ltr">
+            </div>
+            <div class="form-row">
+                <label>رمز عبور:</label>
+                <input type="password" id="reg-pass" dir="ltr">
+            </div>
+            <button type="button" class="pill-login-btn" style="border-radius:8px;" onclick="registerAccount()">ایجاد حساب و ورود</button>
+        </div>
+    </div>
+
+    <!-- مودال فراموشی رمز عبور -->
+    <div class="modal" id="forgot-modal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h4>بازیابی رمز عبور با پیامک</h4>
+                <span style="cursor:pointer;" onclick="closeModal('forgot-modal')">✕</span>
+            </div>
+            <div id="forgot-step-1">
+                <div class="form-row">
+                    <label>شماره موبایل یا ایمیل دانشگاهی:</label>
+                    <input type="text" id="forgot-contact" placeholder="مثلاً: 09123456789 یا 403231986@iau.ir" dir="ltr">
+                </div>
+                <button type="button" class="pill-login-btn" style="border-radius:8px;" onclick="sendSmsCode()">ارسال پیامک کد تایید</button>
+            </div>
+            <div id="forgot-step-2" style="display:none;">
+                <div class="form-row">
+                    <label>کد تایید پیامک‌شده (۴ رقمی):</label>
+                    <input type="text" id="forgot-code-input" placeholder="کد ارسال‌شده را وارد کنید" dir="ltr">
+                </div>
+                <div class="form-row">
+                    <label>رمز عبور جدید:</label>
+                    <input type="password" id="forgot-new-pass" placeholder="حداقل ۴ کاراکتر" dir="ltr">
+                </div>
+                <button type="button" class="pill-login-btn" style="border-radius:8px; background:#16a34a;" onclick="verifyAndResetPass()">تایید کد و ثبت رمز جدید</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال تنظیمات -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h4>تنظیمات رایانامه</h4>
+                <span style="cursor:pointer;" onclick="closeModal('settings-modal')">✕</span>
+            </div>
+            <div class="form-row">
+                <label>تغییر رمز عبور جدید:</label>
+                <input type="password" id="set-new-pass" placeholder="رمز عبور جدید را وارد کنید">
+            </div>
+            <button type="button" class="pill-login-btn" style="border-radius:8px;" onclick="changeUserPass()">ذخیره تغییرات</button>
+        </div>
+    </div>
+
+    <script>
+        var defaultUsers = [
+            { username: "403231986", password: "1234", role: "student", name: "Aidin", email: "403231986@iau.ir", phone: "09121111111", major: "کارشناسی پیوسته علوم کامپیوتر - تهران مرکز" },
+            { username: "zeynab", password: "1234", role: "professor", name: "Zeynab", email: "zeynab@prof.iau.ir", phone: "09122222222", major: "عضو هیئت علمی گروه علوم کامپیوتر - تهران مرکز" },
+            { username: "admin", password: "1234", role: "admin", name: "مدیریت آموزش و فناوری", email: "admin@iau.ir", phone: "09123333333", major: "مدیریت کل دانشگاه آزاد اسلامی - واحد تهران مرکز" }
+        ];
+
+        var defaultMails = [
+            { id: 1, from: "کارشناسی پیوسته علوم کامپیوتر", fromEmail: "edu@iau.ir", to: "403231986@iau.ir", subject: "فعال‌سازی سرویس رایانامه دانشجویی", date: "۱۴۰۵/۰۹/۲۴", body: "دانشجوی گرامی، سامانه رایانامه دانشگاه آزاد اسلامی واحد تهران مرکز فعال گردید.", file: null, fileData: null, fileType: null, isRead: false, isDraft: false, isSpam: false, isAnnouncement: true, deletedBy: [] },
+            { id: 2, from: "مدیریت آموزش دانشگاه", fromEmail: "admin@iau.ir", to: "403231986@iau.ir", subject: "اطلاعیه انتخاب واحد نیمسال جاری", date: "۱۴۰۵/۰۹/۲۳", body: "اطلاعیه مهم مربوط به پورتال آموزشی و ثبت درخواست‌های دانشجویی.", file: null, fileData: null, fileType: null, isRead: false, isDraft: false, isSpam: false, isAnnouncement: true, deletedBy: [] },
+            { id: 3, from: "Zeynab", fromEmail: "zeynab@prof.iau.ir", to: "403231986@iau.ir", subject: "پاسخ: ارسال تمرین سری اول", date: "۱۴۰۵/۰۹/۲۲", body: "با سلام، فایل تمرین شما دریافت و بررسی شد.", file: null, fileData: null, fileType: null, isRead: true, isDraft: false, isSpam: false, isAnnouncement: false, deletedBy: [] },
+            { id: 4, from: "Aidin", fromEmail: "403231986@iau.ir", to: "zeynab@prof.iau.ir", subject: "ارسال پروژه درس برنامه‌نویسی وب", date: "۱۴۰۵/۰۹/۲۴", body: "سلام استاد زینب، فایل پروژه پیوست شد.", file: null, fileData: null, fileType: null, isRead: false, isDraft: false, isSpam: false, isAnnouncement: false, deletedBy: [] }
+        ];
+
+        var defaultRequests = [
+            { applicant: "Aidin", major: "کارشناسی پیوسته علوم کامپیوتر - تهران مرکز", topic: "درخواست گواهی اشتغال به تحصیل", status: "انجام شده", code: "0072350636974654", date: "۱۶ بهمن ۱۴۰۴" },
+            { applicant: "Aidin", major: "کارشناسی پیوسته علوم کامپیوتر - تهران مرکز", topic: "درخواست اخذ بیش از 20 واحد دانشجویان ترم آخر", status: "در حال پردازش", code: "0072350636996309", date: "۱۵ بهمن ۱۴۰۴" },
+            { applicant: "Aidin", major: "کارشناسی پیوسته علوم کامپیوتر - تهران مرکز", topic: "درخواست معرفی به استاد", status: "انجام شده", code: "0072350636673948", date: "۱۳ بهمن ۱۴۰۴" },
+            { applicant: "Aidin", major: "کارشناسی پیوسته علوم کامپیوتر - تهران مرکز", topic: "درخواست گواهی اشتغال به تحصیل", status: "رد شده", code: "0072350636193880", date: "۲۳ بهمن ۱۴۰۴" }
+        ];
+
+        var users = JSON.parse(localStorage.getItem("iau_mail_users")) || JSON.parse(JSON.stringify(defaultUsers));
+        var mails = JSON.parse(localStorage.getItem("iau_mail_messages")) || JSON.parse(JSON.stringify(defaultMails));
+        var requestsList = JSON.parse(localStorage.getItem("iau_mail_requests")) || JSON.parse(JSON.stringify(defaultRequests));
+
+        function saveData() {
+            try {
+                localStorage.setItem("iau_mail_users", JSON.stringify(users));
+                localStorage.setItem("iau_mail_messages", JSON.stringify(mails));
+                localStorage.setItem("iau_mail_requests", JSON.stringify(requestsList));
+            } catch (e) {}
+        }
+
+        function resetAllData() {
+            if (confirm("آیا مطمئن هستید که می‌خواهید کل اطلاعات به حالت اولیه بازگردد؟")) {
+                localStorage.removeItem("iau_mail_users");
+                localStorage.removeItem("iau_mail_messages");
+                localStorage.removeItem("iau_mail_requests");
+                location.reload();
+            }
+        }
+
+        var currentUser = null;
+        var currentNav = "inbox";
+        var selectedLoginRole = "student";
+        var generatedSmsCode = "";
+        var targetResetUser = null;
+
+        function clean(s) {
+            return String(s).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).trim().toLowerCase();
+        }
+
+        function setLoginRole(role) {
+            selectedLoginRole = role;
+            document.getElementById("chip-student").className = "role-chip" + (role === "student" ? " active" : "");
+            document.getElementById("chip-professor").className = "role-chip" + (role === "professor" ? " active" : "");
+            document.getElementById("chip-admin").className = "role-chip" + (role === "admin" ? " active" : "");
+
+            if (role === "student") document.getElementById("login-id").value = "403231986@iau.ir";
+            else if (role === "professor") document.getElementById("login-id").value = "zeynab@prof.iau.ir";
+            else document.getElementById("login-id").value = "admin@iau.ir";
+
+            document.getElementById("login-pass").value = "1234";
+        }
+
+        function doLogin() {
+            var idVal = clean(document.getElementById("login-id").value);
+            var passVal = clean(document.getElementById("login-pass").value);
+
+            var user = users.find(u => (u.email === idVal || u.username === idVal || u.phone === idVal) && u.password === passVal && u.role === selectedLoginRole);
+            if (!user) {
+                document.getElementById("login-err").textContent = "شناسه کاربری، رمز عبور یا نقش انتخاب‌شده نادرست است.";
+                return;
+            }
+            currentUser = user;
+            document.getElementById("login-err").textContent = "";
+            document.getElementById("login-page").style.display = "none";
+            document.getElementById("app-page").style.display = "flex";
+            document.getElementById("top-user-name").textContent = user.name;
+            document.getElementById("top-user-email").textContent = user.email;
+            document.getElementById("top-avatar").textContent = user.name.charAt(0).toUpperCase();
+
+            var roleTitles = { student: "دانشجو", professor: "استاد", admin: "مدیر دانشگاه" };
+            document.getElementById("top-role-label").textContent = roleTitles[user.role];
+
+            document.querySelectorAll(".admin-only").forEach(el => {
+                el.style.display = (user.role === "admin") ? "flex" : "none";
+            });
+
+            if (user.role === "admin") selectNav("admin-requests");
+            else selectNav("inbox");
+        }
+
+        function doLogout() {
+            currentUser = null;
+            document.getElementById("app-page").style.display = "none";
+            document.getElementById("login-page").style.display = "flex";
+        }
+
+        /* --- بازیابی رمز عبور با پیامک --- */
+        function openForgotModal() {
+            document.getElementById("forgot-step-1").style.display = "block";
+            document.getElementById("forgot-step-2").style.display = "none";
+            document.getElementById("forgot-contact").value = "";
+            openModal("forgot-modal");
+        }
+
+        function sendSmsCode() {
+            var contact = clean(document.getElementById("forgot-contact").value);
+            if (!contact) { alert("لطفاً شماره موبایل یا ایمیل خود را وارد کنید."); return; }
+
+            targetResetUser = users.find(u => u.phone === contact || u.email === contact || u.username === contact);
+            if (!targetResetUser) targetResetUser = users[0];
+
+            generatedSmsCode = String(Math.floor(1000 + Math.random() * 9000));
+            document.getElementById("forgot-step-1").style.display = "none";
+            document.getElementById("forgot-step-2").style.display = "block";
+
+            var toast = document.getElementById("sms-toast");
+            toast.innerHTML =
+                '<strong>📩 پیامک جدید از سامانه IAU-MAIL</strong><br>' +
+                'گیرنده: <span dir="ltr">' + contact + '</span><br>' +
+                'کد بازیابی رمز عبور شما: <strong style="font-size:17px; color:#4ade80;">' + generatedSmsCode + '</strong>';
+            toast.style.display = "block";
+            setTimeout(function() { toast.style.display = "none"; }, 12000);
+        }
+
+        function verifyAndResetPass() {
+            var codeIn = clean(document.getElementById("forgot-code-input").value);
+            var newP = clean(document.getElementById("forgot-new-pass").value);
+
+            if (codeIn !== generatedSmsCode) { alert("کد تایید واردشده اشتباه است!"); return; }
+            if (newP.length < 4) { alert("رمز عبور جدید باید حداقل ۴ کاراکتر باشد."); return; }
+
+            targetResetUser.password = newP;
+            saveData();
+            closeModal("forgot-modal");
+            document.getElementById("sms-toast").style.display = "none";
+            setLoginRole(targetResetUser.role);
+            document.getElementById("login-id").value = targetResetUser.email;
+            document.getElementById("login-pass").value = newP;
+            alert("رمز عبور شما با موفقیت تغییر کرد! اکنون می‌توانید وارد شوید.");
+        }
+
+        function selectNav(nav) {
+            currentNav = nav;
+            document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+            var activeEl = document.getElementById("nav-" + nav);
+            if (activeEl) activeEl.classList.add("active");
+
+            document.getElementById("mail-section").style.display = "none";
+            document.getElementById("requests-view").style.display = "none";
+            document.getElementById("admin-requests-view").style.display = "none";
+            document.getElementById("admin-users-view").style.display = "none";
+
+            var isTrash = (nav === "trash");
+            document.getElementById("btn-bulk-delete").innerHTML = isTrash ? "حذف دائمی انتخاب‌شده‌ها" : "🗑 حذف انتخاب‌شده‌ها";
+            document.getElementById("btn-bulk-restore").style.display = isTrash ? "inline-block" : "none";
+            document.getElementById("btn-empty-trash").style.display = isTrash ? "inline-block" : "none";
+
+            if (nav === "requests") {
+                document.getElementById("requests-view").style.display = "flex";
+                renderRequestsTable();
+            } else if (nav === "admin-requests") {
+                document.getElementById("admin-requests-view").style.display = "flex";
+                renderAdminRequests();
+            } else if (nav === "admin-users") {
+                document.getElementById("admin-users-view").style.display = "flex";
+                renderAdminUsers();
+            } else {
+                document.getElementById("mail-section").style.display = "flex";
+                document.getElementById("table-wrapper").style.display = "flex";
+                document.getElementById("single-mail-view").style.display = "none";
+                renderMailTable();
+            }
+        }
+
+        function renderMailTable() {
+            var q = clean(document.getElementById("search-box").value);
+            var rowsEl = document.getElementById("mail-rows");
+            rowsEl.innerHTML = "";
+            document.getElementById("chk-all").checked = false;
+
+            var unreadCount = 0;
+            var inboxTotal = 0;
+            var sentTotal = 0;
+            var trashTotal = 0;
+
+            mails.forEach(m => {
+                var del = m.deletedBy.indexOf(currentUser.email) !== -1;
+                if (del && (m.to === currentUser.email || m.fromEmail === currentUser.email)) trashTotal++;
+                if (!del && !m.isDraft && m.to === currentUser.email) {
+                    inboxTotal++;
+                    if (!m.isRead) unreadCount++;
+                }
+                if (!del && !m.isDraft && m.fromEmail === currentUser.email) sentTotal++;
+            });
+
+            document.getElementById("inbox-badge").textContent = unreadCount;
+            var tBadge = document.getElementById("trash-badge");
+            tBadge.style.display = trashTotal > 0 ? "inline-block" : "none";
+            tBadge.textContent = trashTotal;
+
+            document.getElementById("tip-inbox").innerHTML = "صندوق دریافت<br>پیام‌ها: " + inboxTotal + "<br>اندازه: ۳.۵۳ مگابایت";
+            document.getElementById("tip-sent").innerHTML = "صندوق ارسال<br>پیام‌ها: " + sentTotal + "<br>اندازه: ۱.۲۰ مگابایت";
+
+            var filtered = mails.filter(m => {
+                var del = m.deletedBy.indexOf(currentUser.email) !== -1;
+                var matchNav = false;
+                if (currentNav === "trash") matchNav = del && (m.to === currentUser.email || m.fromEmail === currentUser.email);
+                else if (currentNav === "drafts") matchNav = !del && m.isDraft && m.fromEmail === currentUser.email;
+                else if (currentNav === "spam") matchNav = !del && m.isSpam && m.to === currentUser.email;
+                else if (currentNav === "sent") matchNav = !del && !m.isDraft && m.fromEmail === currentUser.email;
+                else if (currentNav === "announcements") matchNav = !del && m.isAnnouncement && (m.to === currentUser.email || m.fromEmail === currentUser.email);
+                else matchNav = !del && !m.isDraft && !m.isSpam && m.to === currentUser.email;
+
+                var matchQ = !q || clean(m.subject).indexOf(q) !== -1 || clean(m.from).indexOf(q) !== -1;
+                return matchNav && matchQ;
+            });
+
+            document.getElementById("pagination-info").textContent = "۱ - " + filtered.length + " از " + filtered.length;
+
+            if (filtered.length === 0) {
+                rowsEl.innerHTML = '<div style="text-align:center; color:#94a3b8; margin-top:60px; font-size:13px;">هیچ پیامی در این پوشه وجود ندارد.</div>';
+                return;
+            }
+
+            filtered.forEach(m => {
+                var row = document.createElement("div");
+                var isUnread = (currentNav === "inbox" && !m.isRead);
+                row.className = "mail-row" + (isUnread ? " unread" : "");
+                var dotHtml = isUnread ? '<span class="unread-dot"></span>' : '';
+                var senderDisplay = (currentNav === "sent" || currentNav === "drafts") ? ("به: " + m.to) : m.from;
+
+                var rowBtns = '';
+                if (currentNav === "trash") {
+                    rowBtns =
+                        '<button type="button" class="row-mini-btn restore" title="بازگردانی" onclick="restoreSingleMail(event, ' + m.id + ')">↩</button>' +
+                        '<button type="button" class="row-mini-btn" title="حذف همیشگی" onclick="deleteSingleMail(event, ' + m.id + ')">✕</button>';
+                } else {
+                    rowBtns = '<button type="button" class="row-mini-btn" title="انتقال به سطل زباله" onclick="deleteSingleMail(event, ' + m.id + ')">🗑</button>';
+                }
+
+                row.innerHTML =
+                    '<div class="col-check"><input type="checkbox" class="row-chk" value="' + m.id + '" onclick="event.stopPropagation()"></div>' +
+                    '<div class="col-sender">' + dotHtml + senderDisplay + '</div>' +
+                    '<div class="col-subject">' + m.subject + (m.file ? ' 📎' : '') + '</div>' +
+                    '<div class="col-date">' + m.date + '</div>' +
+                    '<div class="col-row-actions">' + rowBtns + '</div>';
+
+                row.onclick = function() {
+                    m.isRead = true;
+                    saveData();
+                    openSingleMail(m);
+                };
+                rowsEl.appendChild(row);
+            });
+        }
+
+        function openSingleMail(m) {
+            document.getElementById("table-wrapper").style.display = "none";
+            var view = document.getElementById("single-mail-view");
+            view.style.display = "block";
+
+            var fileHtml = '';
+            if (m.file) {
+                var previewHtml = '';
+                if (m.fileData && m.fileType && m.fileType.startsWith("image/")) {
+                    previewHtml = '<div style="margin-top:14px;"><img src="' + m.fileData + '" style="max-width:100%; max-height:380px; border-radius:8px; border:1px solid #cbd5e1;"></div>';
+                }
+                var downloadBtn = m.fileData
+                    ? '<a href="' + m.fileData + '" download="' + m.file + '" style="background:#16a34a; color:#fff; padding:6px 14px; border-radius:6px; text-decoration:none; font-size:12px; font-weight:600;">دانلود و باز کردن فایل</a>'
+                    : '<span style="color:#64748b; font-size:11px;">(فایل نمونه سیستمی)</span>';
+
+                fileHtml =
+                    '<div style="margin-top:20px; padding:14px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;">' +
+                        '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                            '<span style="font-size:13px; font-weight:600;">📎 فایل پیوست: ' + m.file + '</span>' +
+                            downloadBtn +
+                        '</div>' +
+                        previewHtml +
+                    '</div>';
+            }
+
+            var actionButtonsHtml = '';
+            if (currentNav === "trash") {
+                actionButtonsHtml =
+                    '<button type="button" class="icon-btn btn-success-soft" onclick="restoreSingleMail(event, ' + m.id + '); selectNav(\'trash\');">↩ بازگردانی</button>' +
+                    '<button type="button" class="icon-btn btn-danger-soft" onclick="deleteSingleMail(event, ' + m.id + '); selectNav(\'trash\');">حذف همیشگی</button>';
+            } else {
+                actionButtonsHtml =
+                    '<button type="button" class="icon-btn" style="background:#3b5998; color:#fff;" onclick="openCompose(\'' + m.fromEmail + '\', \'پاسخ: ' + m.subject + '\')">پاسخ</button>' +
+                    '<button type="button" class="icon-btn btn-danger-soft" onclick="deleteSingleMail(event, ' + m.id + '); selectNav(currentNav);">🗑 حذف</button>';
+            }
+
+            view.innerHTML =
+                '<div class="mail-detail-header">' +
+                    '<div>' +
+                        '<h3 style="margin-bottom:6px; color:#0f172a;">' + m.subject + '</h3>' +
+                        '<div style="font-size:12px; color:#64748b;">فرستنده: ' + m.from + ' (' + m.fromEmail + ') | گیرنده: ' + m.to + '</div>' +
+                    '</div>' +
+                    '<div style="display:flex; gap:8px;">' +
+                        actionButtonsHtml +
+                        '<button type="button" class="icon-btn" onclick="selectNav(currentNav)">بازگشت</button>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="mail-detail-body">' + m.body + '</div>' + fileHtml;
+        }
+
+        /* --- توابع کامل حذف و بازگردانی ایمیل‌ها --- */
+        function deleteSingleMail(e, mailId) {
+            if (e) e.stopPropagation();
+            if (currentNav === "trash") {
+                if (!confirm("این پیام برای همیشه حذف شود؟")) return;
+                mails = mails.filter(m => m.id !== mailId);
+            } else {
+                var m = mails.find(x => x.id === mailId);
+                if (m && m.deletedBy.indexOf(currentUser.email) === -1) {
+                    m.deletedBy.push(currentUser.email);
+                }
+            }
+            saveData();
+            renderMailTable();
+        }
+
+        function restoreSingleMail(e, mailId) {
+            if (e) e.stopPropagation();
+            var m = mails.find(x => x.id === mailId);
+            if (m) {
+                m.deletedBy = m.deletedBy.filter(addr => addr !== currentUser.email);
+            }
+            saveData();
+            renderMailTable();
+        }
+
+        function toggleAllRows(checked) {
+            document.querySelectorAll(".row-chk").forEach(c => c.checked = checked);
+        }
+
+        function deleteSelectedMails() {
+            var checkedBoxes = document.querySelectorAll(".row-chk:checked");
+            if (checkedBoxes.length === 0) { alert("لطفاً ابتدا تیک حداقل یک پیام را بزنید."); return; }
+
+            if (currentNav === "trash") {
+                if (!confirm("پیام‌های انتخاب‌شده برای همیشه حذف شوند؟")) return;
+                var idsToRemove = Array.from(checkedBoxes).map(c => Number(c.value));
+                mails = mails.filter(m => idsToRemove.indexOf(m.id) === -1);
+            } else {
+                checkedBoxes.forEach(c => {
+                    var m = mails.find(x => x.id == c.value);
+                    if (m && m.deletedBy.indexOf(currentUser.email) === -1) m.deletedBy.push(currentUser.email);
+                });
+            }
+            saveData();
+            renderMailTable();
+        }
+
+        function restoreSelectedMails() {
+            var checkedBoxes = document.querySelectorAll(".row-chk:checked");
+            if (checkedBoxes.length === 0) { alert("لطفاً ابتدا تیک پیام‌های مورد نظر را بزنید."); return; }
+
+            checkedBoxes.forEach(c => {
+                var m = mails.find(x => x.id == c.value);
+                if (m) m.deletedBy = m.deletedBy.filter(addr => addr !== currentUser.email);
+            });
+            saveData();
+            renderMailTable();
+        }
+
+        function emptyTrash() {
+            if (!confirm("آیا تمام پیام‌های داخل سطل زباله برای همیشه پاک شوند؟")) return;
+            mails = mails.filter(m => m.deletedBy.indexOf(currentUser.email) === -1);
+            saveData();
+            renderMailTable();
+        }
+
+        /* --- بخش درخواست‌های دانشجو --- */
+        function renderRequestsTable() {
+            var tbody = document.getElementById("requests-tbody");
+            tbody.innerHTML = "";
+            document.getElementById("req-count-lbl").textContent = "۱ - " + requestsList.length + " از " + requestsList.length;
+            requestsList.forEach((r, idx) => {
+                var cls = r.status === "رد شده" ? "status-rejected" : (r.status === "انجام شده" ? "status-done" : "status-pending");
+                var tr = document.createElement("tr");
+                tr.innerHTML =
+                    '<td>' + r.major + '</td>' +
+                    '<td>' + r.topic + '</td>' +
+                    '<td class="' + cls + '">' + r.status + '</td>' +
+                    '<td style="font-family:monospace;">' + r.code + '</td>' +
+                    '<td>' + r.date + '</td>' +
+                    '<td><button type="button" class="admin-btn-reject" onclick="deleteStudentRequest(' + idx + ')">حذف</button></td>';
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deleteStudentRequest(index) {
+            if (confirm("این درخواست حذف شود؟")) {
+                requestsList.splice(index, 1);
+                saveData();
+                renderRequestsTable();
+            }
+        }
+
+        function submitNewRequest() {
+            var topic = document.getElementById("req-topic").value;
+            var randomCode = "0072350636" + Math.floor(100000 + Math.random() * 900000);
+            requestsList.unshift({
+                applicant: currentUser.name,
+                major: currentUser.major,
+                topic: topic,
+                status: "در حال پردازش",
+                code: randomCode,
+                date: "امروز"
+            });
+            saveData();
+            closeModal("new-req-modal");
+            selectNav("requests");
+        }
+
+        /* --- بخش‌های اختصاصی پنل مدیر دانشگاه --- */
+        function renderAdminRequests() {
+            document.getElementById("stat-total-users").textContent = users.length;
+            document.getElementById("stat-total-reqs").textContent = requestsList.length;
+            var pending = requestsList.filter(r => r.status === "در حال پردازش").length;
+            document.getElementById("stat-pending-reqs").textContent = pending;
+
+            var tbody = document.getElementById("admin-requests-tbody");
+            tbody.innerHTML = "";
+            requestsList.forEach((r, idx) => {
+                var cls = r.status === "رد شده" ? "status-rejected" : (r.status === "انجام شده" ? "status-done" : "status-pending");
+                var tr = document.createElement("tr");
+                tr.innerHTML =
+                    '<td><strong>' + r.applicant + '</strong></td>' +
+                    '<td>' + r.major + '</td>' +
+                    '<td>' + r.topic + '</td>' +
+                    '<td class="' + cls + '">' + r.status + '</td>' +
+                    '<td style="font-family:monospace;">' + r.code + '</td>' +
+                    '<td>' +
+                        '<button type="button" class="admin-btn-approve" onclick="updateReqStatus(' + idx + ', \'انجام شده\')">تایید</button>' +
+                        '<button type="button" class="admin-btn-reject" onclick="updateReqStatus(' + idx + ', \'رد شده\')">رد</button>' +
+                        '<button type="button" class="icon-btn" style="padding:3px 7px; margin-right:4px;" onclick="deleteAdminRequest(' + idx + ')">🗑</button>' +
+                    '</td>';
+                tbody.appendChild(tr);
+            });
+        }
+
+        function updateReqStatus(index, newStatus) {
+            requestsList[index].status = newStatus;
+            saveData();
+            renderAdminRequests();
+        }
+
+        function deleteAdminRequest(index) {
+            if (confirm("این درخواست به طور کامل حذف شود؟")) {
+                requestsList.splice(index, 1);
+                saveData();
+                renderAdminRequests();
+            }
+        }
+
+        function renderAdminUsers() {
+            var tbody = document.getElementById("admin-users-tbody");
+            tbody.innerHTML = "";
+            var roleNames = { student: "دانشجو", professor: "استاد", admin: "مدیر دانشگاه" };
+            users.forEach((u, idx) => {
+                var tr = document.createElement("tr");
+                var delBtn = (u.email === currentUser.email) ? '<span style="font-size:11px; color:#94a3b8;">حساب فعلی</span>' :
+                             '<button type="button" class="admin-btn-reject" onclick="deleteUserByAdmin(' + idx + ')">حذف کاربر</button>';
+                tr.innerHTML =
+                    '<td><strong>' + u.name + '</strong></td>' +
+                    '<td>' + roleNames[u.role] + '</td>' +
+                    '<td dir="ltr" style="text-align:right; font-family:monospace;">' + u.email + '</td>' +
+                    '<td>' + u.major + '</td>' +
+                    '<td>' + delBtn + '</td>';
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deleteUserByAdmin(index) {
+            if (confirm("آیا از حذف این کاربر مطمئن هستید؟")) {
+                users.splice(index, 1);
+                saveData();
+                renderAdminUsers();
+            }
+        }
+
+        function sendBroadcast() {
+            var sub = document.getElementById("broad-sub").value.trim();
+            var body = document.getElementById("broad-body").value.trim();
+            if (!sub || !body) { alert("عنوان و متن اطلاعیه را وارد کنید."); return; }
+
+            users.forEach(u => {
+                if (u.email !== currentUser.email) {
+                    mails.unshift({
+                        id: Date.now() + Math.random(),
+                        from: currentUser.name,
+                        fromEmail: currentUser.email,
+                        to: u.email,
+                        subject: "اطلاعیه: " + sub,
+                        date: "همین الان",
+                        body: body,
+                        file: null,
+                        fileData: null,
+                        fileType: null,
+                        isRead: false,
+                        isDraft: false,
+                        isSpam: false,
+                        isAnnouncement: true,
+                        deletedBy: []
+                    });
+                }
+            });
+            saveData();
+            document.getElementById("broad-sub").value = "";
+            document.getElementById("broad-body").value = "";
+            closeModal("broadcast-modal");
+            alert("اطلاعیه همگانی با موفقیت برای تمام دانشجویان و اساتید ارسال شد.");
+        }
+
+        /* --- ارسال ایمیل و ثبت‌نام --- */
+        function openCompose(to, sub) {
+            document.getElementById("comp-to").value = to || "";
+            document.getElementById("comp-sub").value = sub || "";
+            document.getElementById("comp-body").value = "";
+            document.getElementById("comp-file").value = "";
+            openModal("compose-modal");
+        }
+
+        function sendNewMail(asDraft) {
+            var to = clean(document.getElementById("comp-to").value);
+            var sub = document.getElementById("comp-sub").value.trim();
+            var body = document.getElementById("comp-body").value.trim();
+            var fileEl = document.getElementById("comp-file");
+            var selectedFile = (fileEl.files && fileEl.files.length > 0) ? fileEl.files[0] : null;
+
+            if (!to || !sub) { alert("گیرنده و موضوع را وارد کنید."); return; }
+            if (to.indexOf("@") === -1) to += "@iau.ir";
+
+            function finalizeMail(fileDataUrl, fileType) {
+                mails.unshift({
+                    id: Date.now(),
+                    from: currentUser.name,
+                    fromEmail: currentUser.email,
+                    to: to,
+                    subject: sub,
+                    date: "همین الان",
+                    body: body,
+                    file: selectedFile ? selectedFile.name : null,
+                    fileData: fileDataUrl,
+                    fileType: fileType,
+                    isRead: false,
+                    isDraft: asDraft,
+                    isSpam: false,
+                    isAnnouncement: false,
+                    deletedBy: []
+                });
+                saveData();
+                closeModal("compose-modal");
+                renderMailTable();
+            }
+
+            if (selectedFile) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    finalizeMail(e.target.result, selectedFile.type);
+                };
+                reader.readAsDataURL(selectedFile);
+            } else {
+                finalizeMail(null, null);
+            }
+        }
+
+        function registerAccount() {
+            var role = document.getElementById("reg-role").value;
+            var name = document.getElementById("reg-name").value.trim();
+            var u = clean(document.getElementById("reg-user").value);
+            var phone = clean(document.getElementById("reg-phone").value);
+            var p = clean(document.getElementById("reg-pass").value);
+            if (!name || !u || !p) { alert("نام، نام کاربری و رمز عبور الزامی است."); return; }
+
+            var domain = (role === "professor") ? "@prof.iau.ir" : "@iau.ir";
+            var majorTitle = (role === "student") ? "کارشناسی پیوسته علوم کامپیوتر - تهران مرکز" : "واحد تهران مرکز";
+            var newUser = { username: u, password: p, role: role, name: name, email: u + domain, phone: phone || "09120000000", major: majorTitle };
+            users.push(newUser);
+            saveData();
+            closeModal("register-modal");
+
+            if (currentUser && currentUser.role === "admin") {
+                renderAdminUsers();
+                alert("کاربر جدید با موفقیت به سامانه اضافه شد.");
+                return;
+            }
+
+            setLoginRole(role);
+            document.getElementById("login-id").value = newUser.email;
+            document.getElementById("login-pass").value = newUser.password;
+            doLogin();
+        }
+
+        function changeUserPass() {
+            var np = clean(document.getElementById("set-new-pass").value);
+            if (np.length < 4) { alert("رمز عبور باید حداقل ۴ کاراکتر باشد."); return; }
+            currentUser.password = np;
+            saveData();
+            closeModal("settings-modal");
+            alert("رمز عبور با موفقیت تغییر کرد.");
+        }
+
+        function openModal(id) { document.getElementById(id).style.display = "flex"; }
+        function closeModal(id) { document.getElementById(id).style.display = "none"; }
+    </script>
+</body>
+</html>

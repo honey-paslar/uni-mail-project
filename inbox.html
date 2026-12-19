@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>پست الکترونیک دانشگاه آزاد اسلامی</title>
+    <link rel="stylesheet" href="inbox.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">پست الکترونیک دانشگاه آزاد اسلامی (mail.iau.ir)</div>
+        <input type="text" id="search-input" placeholder="جستجو در موضوع یا فرستنده...">
+        <div class="user-info">
+            <span id="user-badge" style="background:#d97706; padding:3px 8px; border-radius:4px; font-size:11px;"></span>
+            <span id="user-email-display" dir="ltr"></span>
+            <button id="logout-btn" class="logout-btn">خروج</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <button id="compose-btn" class="compose-btn">نوشتن ایمیل جدید</button>
+            <ul class="folder-list">
+                <li class="active" id="folder-inbox">صندوق ورودی (Inbox)</li>
+                <li id="folder-sent">ارسال‌شده‌ها (Sent)</li>
+            </ul>
+        </aside>
+
+        <section class="email-list" id="email-list"></section>
+
+        <main class="email-view" id="email-view">
+            <div class="empty-view">یک ایمیل را از لیست انتخاب کنید تا متن آن نمایش داده شود.</div>
+        </main>
+    </div>
+
+    <!-- پنجره ارسال ایمیل جدید -->
+    <div class="modal" id="compose-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ارسال پیام جدید</h3>
+                <span id="close-modal" class="close-btn">بستن</span>
+            </div>
+            <form id="compose-form">
+                <label style="font-size:12px; color:#475569; display:block; margin-bottom:4px;">گیرنده (انتخاب از لیست یا تایپ آدرس):</label>
+                <input type="email" id="to-input" list="users-datalist" placeholder="مثلاً: zeynab@prof.iau.ir" required dir="ltr">
+                <datalist id="users-datalist"></datalist>
+
+                <input type="text" id="subject-input" placeholder="موضوع ایمیل (مثلاً: ارسال پروژه پایانی)" required>
+                <textarea id="body-input" rows="6" placeholder="متن پیام خود را بنویسید..." required></textarea>
+                <button type="submit" class="send-btn">ارسال ایمیل</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="inbox.js"></script>
+</body>
+</html>
